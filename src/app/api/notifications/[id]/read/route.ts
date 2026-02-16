@@ -1,19 +1,17 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@supabase/supabase-js";
+import { supabaseAdmin } from "@/app/lib/supabaseAdmin";
 
-export async function POST(_: Request, ctx: { params: { id: string } }) {
-  const id = ctx.params.id;
+export async function POST(
+  _req: Request,
+  { params }: { params: { id: string } }
+) {
+  const id = params.id;
 
-  const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!
-  );
-
-  const { error } = await supabase
+  const { error } = await supabaseAdmin
     .from("notifications")
     .update({ is_read: true })
     .eq("id", id);
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  if (error) return NextResponse.json({ ok: false, error: error.message });
   return NextResponse.json({ ok: true });
 }

@@ -1,7 +1,7 @@
 {
   "crons": [
     {
-      "path": "/api/match",
+      "path": "/api/cron/match",
       "schedule": "*/5 * * * *"
     }
   ]
